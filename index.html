@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: William Gilbert & Magnetism | Matching Headings | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b2-color: #2c9c6e;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+        }
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h1 i { color: #2c7da0; }
+        .subtitle {
+            font-size: 0.75rem;
+            font-style: italic;
+            color: #5b7a9a;
+            margin-bottom: 0.5rem;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            color: #1f5068;
+            text-decoration: none;
+        }
+        .brand-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 1rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+        }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 180px;
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            margin-bottom: 10px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .drop-slot-passage.filled {
+            background: #e6f4ea;
+            border: 2px solid var(--b2-color);
+            cursor: grab;
+        }
+        .para-with-drop {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+        .para-label {
+            font-weight: 800;
+            background: #eef2f9;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            flex-shrink: 0;
+        }
+        .para-content { flex: 1; }
+        p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 0.5rem;
+        }
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+        }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid var(--b2-color);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            white-space: nowrap;
+        }
+        /* Square options for TFNG */
+        .tf-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .tf-square {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.1s;
+            min-width: 80px;
+            color: #1e3a5f;
+        }
+        .tf-square.selected {
+            background: #2c9c6e;
+            border-color: #1f6e4a;
+            color: white;
+        }
+        .tf-square.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .tf-row {
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+        }
+        .mc-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 15px 0 10px;
+            background: #fef9ef;
+            padding: 14px;
+            border-radius: 24px;
+        }
+        .mc-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+        .mc-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+        }
+        .explanation-box.show { display: block; }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; }
+        .score-area {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2edf5;
+        }
+        #scoreDisplay {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+        }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; }
+            body { overflow: auto; height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <h1><i class="fas fa-magnet"></i> William Gilbert and Magnetism</h1>
+        <div class="subtitle">A pioneer of modern science whose experiments with magnetism changed our understanding of the Earth and the cosmos.</div>
+        <div class="brand-group">
+            <a href="#" class="brand-link"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG</a>
+            <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A-G)</span>
+        </div>
+        <!-- Paragraphs A-G (same as before, drop slots) -->
+        <div class="para-with-drop"><div class="para-label">A</div><div class="para-content"><span class="drop-slot-passage" data-para="1" id="drop-1"></span><p><strong>A.</strong> The 16th and 17th centuries saw two great pioneers of modern science: Galileo and Gilbert. The impact of their findings is eminent. Gilbert was the first modern scientist, also the accredited father of the science of electricity and magnetism, an Englishman of learning and a physician at the court of Elizabeth. Prior to him, all that was known of electricity and magnetism was what the ancients knew, nothing more than that the lodestone possessed magnetic properties and that amber and jet, when rubbed, would attract bits of paper or other substances of small specific gravity. However, he is less well-known than he deserves.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">B</div><div class="para-content"><span class="drop-slot-passage" data-para="2" id="drop-2"></span><p><strong>B.</strong> Gilbert’s birth predated Galileo. Born in an eminent local family in Colchester county in the UK, on May 24, 1544, he went to grammar school, and then studied medicine at St. John’s College, Cambridge, graduating in 1573. Later he traveled to the continent and eventually settled down in London.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">C</div><div class="para-content"><span class="drop-slot-passage" data-para="3" id="drop-3"></span><p><strong>C.</strong> He was a very successful and eminent doctor. All this culminated in his election to the president of the Royal Science Society. He was also appointed the personal physician to the Queen (Elizabeth I), and later knighted by the Queen. He faithfully served her until her death. However, he didn’t outlive the Queen for long and died on December 10, 1603, only a few months after his appointment as personal physician to King James.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">D</div><div class="para-content"><span class="drop-slot-passage" data-para="4" id="drop-4"></span><p><strong>D.</strong> Gilbert was first interested in chemistry but later changed his focus due to the large portion of mysticism of alchemy involved (such as the transmutation of metal). He gradually developed his interest in physics after the great minds of the ancient, particularly about the knowledge the ancient Greeks had about lodestones. ... For nearly 20 years William Gilbert conducted ingenious experiments to understand magnetism. His works include On the Magnet and Magnetic Bodies, Great Magnet of the Earth.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">E</div><div class="para-content"><span class="drop-slot-passage" data-para="5" id="drop-5"></span><p><strong>E.</strong> Gilbert’s discovery was so important to modern physics. He investigated the nature of magnetism and electricity. He even coined the word “electric”. ... Gilbert also found that metals can be magnetized by rubbing materials such as fur, plastic or the like on them. He named the ends of a magnet “north pole” and “south pole”. ... It is a French guy named du Fay that discovered that there are actually two electrical charges, positive and negative.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">F</div><div class="para-content"><span class="drop-slot-passage" data-para="6" id="drop-6"></span><p><strong>F.</strong> He also questioned the traditional astronomical beliefs. ... he believed that stars are not equidistant from the earth ... The earth is itself like a giant magnet ... a perfectly spherical lodestone, when aligned with the earth’s poles, would wobble all by itself in 24 hours. ... This was perhaps the first proposal that a force might cause a heavenly orbit.</p></div></div>
+        <div class="para-with-drop"><div class="para-label">G</div><div class="para-content"><span class="drop-slot-passage" data-para="7" id="drop-7"></span><p><strong>G.</strong> His research method was revolutionary in that he used experiments rather than pure logic and reasoning like the ancient Greek philosophers did. ... a unit of magneto motive force was named Gilbert in his honor.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn">Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // Heading data
+    const headingFullTexts = [
+        { numeral: "i", text: "i Early years of Gilbert" },
+        { numeral: "ii", text: "ii What was new about his scientific research method" },
+        { numeral: "iii", text: "iii The development of chemistry" },
+        { numeral: "iv", text: "iv Questioning traditional astronomy" },
+        { numeral: "v", text: "v Pioneers of the early science" },
+        { numeral: "vi", text: "vi Professional and social recognition" },
+        { numeral: "vii", text: "vii Becoming the president of the Royal Science Society" },
+        { numeral: "viii", text: "viii The great works of Gilbert" },
+        { numeral: "ix", text: "ix His discovery about magnetism" },
+        { numeral: "x", text: "x His change of focus" }
+    ];
+    const correctHeadings = { q1: "v", q2: "i", q3: "vi", q4: "x", q5: "ix", q6: "iv", q7: "ii" };
+    const tfCorrect = { q8: "TRUE", q9: "TRUE", q10: "NOT GIVEN" };
+    const mcCorrectSet = new Set(["C", "D", "E"]);
+
+    let user = {
+        q1: "", q2: "", q3: "", q4: "", q5: "", q6: "", q7: "",
+        q8: "", q9: "", q10: "",
+        q11: []
+    };
+    let submitted = false;
+    let dragHeadingNumeral = null;
+
+    // Drag & Drop helpers (same as before)
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const used = [1,2,3,4,5,6,7].map(i => user[`q${i}`]).filter(v => v);
+        headingFullTexts.forEach(h => {
+            if (!used.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if (!container || container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = headingFullTexts.find(h => h.numeral === numeral);
+        if (!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) {
+            dragHeadingNumeral = card.getAttribute('data-heading-num');
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+            card.classList.add('dragging');
+            return;
+        }
+        const slot = e.target.closest('.drop-slot-passage');
+        if (slot?.classList.contains('filled')) {
+            const paraId = slot.getAttribute('data-para');
+            const headingNum = user[`q${paraId}`];
+            if (headingNum) {
+                dragHeadingNumeral = headingNum;
+                e.dataTransfer.setData("text/plain", headingNum);
+                e.target.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        document.querySelectorAll('.heading-drag').forEach(c => c.classList.remove('dragging'));
+        document.querySelectorAll('.drop-slot-passage').forEach(s => s.classList.remove('dragging'));
+        dragHeadingNumeral = null;
+    }
+    function onDragOver(e) { e.preventDefault(); e.target.closest('.drop-slot-passage')?.classList.add('drag-over'); }
+    function onDragLeave(e) { e.target.closest('.drop-slot-passage')?.classList.remove('drag-over'); }
+    function onDrop(e) {
+        e.preventDefault();
+        const slot = e.target.closest('.drop-slot-passage');
+        if (slot) {
+            slot.classList.remove('drag-over');
+            const newNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!newNum) return;
+            const paraId = slot.getAttribute('data-para');
+            const old = user[`q${paraId}`];
+            if (old === newNum) return;
+            if (old) addHeadingCardToList(old);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNum}"]`);
+            if (draggedCard) draggedCard.remove();
+            user[`q${paraId}`] = newNum;
+            const fullText = headingFullTexts.find(h => h.numeral === newNum)?.text || newNum;
+            slot.innerHTML = fullText;
+            slot.classList.add('filled');
+            slot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if (container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!headingNum) return;
+            let paraToClear = null;
+            for (let i = 1; i <= 7; i++) if (user[`q${i}`] === headingNum) { paraToClear = i; break; }
+            if (paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if (slot) {
+                    slot.innerHTML = `<strong>${paraToClear}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+
+    // Render quiz with square TFNG and limited MC
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 1–7 (Matching Headings)</div>
+        <div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        // TFNG with square buttons
+        let tfHtml = `<div class="quiz-card"><div class="section-title">✅ Questions 8–10 (True / False / Not Given)</div>`;
+        const tfStatements = [
+            { num: 8, text: "He is less famous than he should be." },
+            { num: 9, text: "He was famous as a doctor before he was employed by the Queen." },
+            { num: 10, text: "He lost faith in the medical theories of his time." }
+        ];
+        tfStatements.forEach(s => {
+            const selectedVal = user[`q${s.num}`] || "";
+            tfHtml += `<div class="tf-row"><div class="question-text">${s.num}. ${s.text}</div>
+            <div class="tf-options" id="tf-group-${s.num}">`;
+            ["TRUE", "FALSE", "NOT GIVEN"].forEach(opt => {
+                const isSelected = (selectedVal === opt);
+                tfHtml += `<div class="tf-square ${isSelected ? 'selected' : ''}" data-q="${s.num}" data-value="${opt}">${opt}</div>`;
+            });
+            tfHtml += `</div><div id="exp-tf-${s.num}" class="explanation-box"></div></div>`;
+        });
+        tfHtml += `</div>`;
+
+        // Multiple choice with limit 3
+        let mcHtml = `<div class="quiz-card"><div class="section-title">🔬 Questions 11–13 (Choose THREE)</div>
+        <div style="font-size:0.7rem; margin-bottom:12px;"><i class="fas fa-info-circle"></i> Select exactly THREE options. If you select more than three, the last one will be unselected automatically.</div>
+        <div class="mc-group" id="mc-group">`;
+        const options = ["A", "B", "C", "D", "E", "F"];
+        const optionTexts = {
+            A: "Metal can be transformed into another.",
+            B: "Garlic can remove magnetism.",
+            C: "Metals can be magnetized.",
+            D: "Stars are at different distances from the earth.",
+            E: "The earth wobbles on its axis.",
+            F: "There are two charges of electricity."
+        };
+        options.forEach(opt => {
+            const checked = user.q11.includes(opt);
+            mcHtml += `<label class="mc-option"><input type="checkbox" value="${opt}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>${opt}.</strong> ${optionTexts[opt]}</label>`;
+        });
+        mcHtml += `</div><div id="exp-mc" class="explanation-box"></div></div>`;
+        container.innerHTML = headingsHtml + tfHtml + mcHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers</button>`;
+        
+        rebuildHeadingsContainer();
+        // Reattach drop slots
+        for (let i = 1; i <= 7; i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if (slot) {
+                if (user[`q${i}`]) {
+                    const txt = headingFullTexts.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`];
+                    slot.innerHTML = txt;
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    slot.innerHTML = `<strong>${i}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+                slot.removeEventListener('dragover', onDragOver);
+                slot.removeEventListener('dragleave', onDragLeave);
+                slot.removeEventListener('drop', onDrop);
+                slot.removeEventListener('dragstart', onDragStart);
+                slot.removeEventListener('dragend', onDragEnd);
+                slot.addEventListener('dragover', onDragOver);
+                slot.addEventListener('dragleave', onDragLeave);
+                slot.addEventListener('drop', onDrop);
+                slot.addEventListener('dragstart', onDragStart);
+                slot.addEventListener('dragend', onDragEnd);
+            }
+        }
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if (headingsContainer) {
+            headingsContainer.addEventListener('dragover', e => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+
+        // Square button handlers for TFNG
+        for (let i = 8; i <= 10; i++) {
+            const squares = document.querySelectorAll(`#tf-group-${i} .tf-square`);
+            squares.forEach(sq => {
+                sq.removeEventListener('click', squareClickHandler);
+                sq.addEventListener('click', squareClickHandler);
+            });
+        }
+        function squareClickHandler(e) {
+            if (submitted) return;
+            const square = e.currentTarget;
+            const qNum = parseInt(square.getAttribute('data-q'));
+            const value = square.getAttribute('data-value');
+            // update UI
+            const parent = square.parentElement;
+            parent.querySelectorAll('.tf-square').forEach(s => s.classList.remove('selected'));
+            square.classList.add('selected');
+            user[`q${qNum}`] = value;
+        }
+
+        // Multiple choice with limit 3
+        const checkboxes = document.querySelectorAll('.mc-option input');
+        checkboxes.forEach(cb => {
+            cb.removeEventListener('change', mcChangeHandler);
+            cb.addEventListener('change', mcChangeHandler);
+        });
+        function mcChangeHandler(e) {
+            if (submitted) return;
+            const cb = e.target;
+            const val = cb.value;
+            if (cb.checked) {
+                if (user.q11.length >= 3) {
+                    cb.checked = false;
+                    alert("You can only select THREE options for questions 11-13. Please unselect one first.");
+                    return;
+                }
+                if (!user.q11.includes(val)) user.q11.push(val);
+            } else {
+                user.q11 = user.q11.filter(v => v !== val);
+            }
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn && !submitted) submitBtn.addEventListener('click', evaluateQuiz);
+        if (submitted) evaluateQuiz();
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // Headings 1-7
+        for (let i = 1; i <= 7; i++) {
+            const userAns = user[`q${i}`];
+            const correct = correctHeadings[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            let expDiv = document.getElementById(`exp-heading-${i}`);
+            if (!expDiv) {
+                const slot = document.getElementById(`drop-${i}`);
+                if (slot && slot.parentElement) {
+                    const nd = document.createElement('div');
+                    nd.id = `exp-heading-${i}`;
+                    nd.className = 'explanation-box';
+                    slot.parentElement.appendChild(nd);
+                    expDiv = nd;
+                }
+            }
+            if (expDiv) {
+                const correctText = headingFullTexts.find(h => h.numeral === correct)?.text || correct;
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅' : '❌'}</strong> Your: ${userAns || 'none'} | Correct: ${correct}<br>📖 ${correctText}`;
+                expDiv.classList.add('show');
+            }
+        }
+        // TFNG
+        for (let i = 8; i <= 10; i++) {
+            const userAns = user[`q${i}`];
+            const correct = tfCorrect[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-tf-${i}`);
+            if (expDiv) {
+                let explanation = "";
+                if (i===8) explanation = "Para A: 'he is less well-known than he deserves' → TRUE";
+                else if (i===9) explanation = "Para C: He was a successful doctor before being appointed physician to the Queen → TRUE";
+                else explanation = "No information about losing faith in medical theories → NOT GIVEN";
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userAns || 'blank'} | Correct: ${correct}<br>📖 ${explanation}`;
+                expDiv.classList.add('show');
+            }
+        }
+        // MC 11-13
+        const selectedSet = new Set(user.q11);
+        const isMcCorrect = (selectedSet.size === 3 && selectedSet.has("C") && selectedSet.has("D") && selectedSet.has("E"));
+        if (isMcCorrect) totalScore += 3;
+        const mcExp = document.getElementById('exp-mc');
+        if (mcExp) {
+            mcExp.innerHTML = `<strong>${isMcCorrect ? '✅ Correct (3/3)' : '❌ Incorrect'}</strong><br>Your selection: ${user.q11.length ? [...user.q11].sort().join(', ') : 'none'} | Correct: C, D, E<br><br>🔍 Gilbert discovered: metals can be magnetized (C), stars not equidistant (D), Earth/lodestone wobble (E). A (alchemy), B (superstition he disproved), F (du Fay) are wrong.`;
+            mcExp.classList.add('show');
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('.tf-square, .mc-option input, .heading-drag, .drop-slot-passage').forEach(el => {
+            if (el.classList) el.style.pointerEvents = 'none';
+        });
+        const btn = document.getElementById('submitBtn');
+        if (btn) btn.disabled = true;
+    }
+
+    function resetAll() {
+        user = {
+            q1: "", q2: "", q3: "", q4: "", q5: "", q6: "", q7: "",
+            q8: "", q9: "", q10: "", q11: []
+        };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
